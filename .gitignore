@@ -1,0 +1,25 @@
+# Compiled class files
+*.class
+
+# IDE files
+.vscode/
+.project
+
+# JAR files (if they're dependencies, consider using a package manager)
+# *.jar
+
+# OS generated files
+.DS_Store
+.DS_Store?
+._*
+.Spotlight-V100
+.Trashes
+ehthumbs.db
+Thumbs.db
+
+# Log files
+*.log
+
+# Temporary files
+*.tmp
+*.temp
