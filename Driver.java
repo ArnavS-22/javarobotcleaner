@@ -42,7 +42,8 @@ public class Driver implements Directions {
 		int direction = scanner.nextInt();
 		
 		World.readWorld(wrldName);
-		World.setVisible(true);
+		World.setVisible(false); // Disable visual display for speed
+		World.setDelay(0); // Remove delay between moves
 		
 		// Create robot with proper direction
 		Direction dir = North;
@@ -71,6 +72,10 @@ public class Driver implements Directions {
 		
 		// Clean all rows
 		for (int row = 0; row < numRows; row++) {
+			// Show progress every 10 rows
+			if (row % 10 == 0) {
+				System.out.println("Cleaning row " + (row + 1) + " of " + numRows);
+			}
 			// Clean one full row
 			while (roomba.frontIsClear()) {
 				// Check for beepers at current location
@@ -161,8 +166,8 @@ public class Driver implements Directions {
 		System.out.println("Total number of beepers: " + totalBeepers);
 		System.out.println("Largest pile of beepers: " + largestPile);
 		System.out.println("Location of largest pile: (" + relativeStreet + ", " + relativeAvenue + ")");
-		System.out.println("Average pile size: " + String.format("%.2f", averagePileSize));
-		System.out.println("Percent dirty: " + String.format("%.2f", percentDirty) + "%");
+		System.out.println("Average pile size: " + String.format("%.3f", averagePileSize));
+		System.out.println("Percent dirty: " + String.format("%.3f", percentDirty) + "%");
 	}
 
 
